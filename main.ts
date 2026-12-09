@@ -24,13 +24,18 @@ const ENTRY =
   `For forty years he set two plates every night, and tonight he set one — then caught himself reaching for the second, and smiled, because for the first time, it didn't hurt.`;
 
 // The gate is the brief itself: 1 to 240 characters, a single line, no
-// line breaks, no links. Fail loudly here instead of shipping a bad
-// entry.txt.
+// line breaks, no links. The brief's first test is wholeness, so the
+// guard checks that too: the line must carry its hinge — the em dash
+// where the story turns from the forty-year habit to tonight — and land
+// on a full stop. A line without the turn is a mood, not a story.
+// Fail loudly here instead of shipping a bad entry.txt.
 if (
   !ENTRY ||
   [...ENTRY].length < 1 ||
   [...ENTRY].length > 240 ||
   ENTRY.includes('\n') ||
+  !ENTRY.includes(' — ') ||
+  !ENTRY.endsWith('.') ||
   /https?:\/\//.test(ENTRY)
 ) {
   throw new Error(`entry line violates the brief (${[...ENTRY].length} chars)`);
